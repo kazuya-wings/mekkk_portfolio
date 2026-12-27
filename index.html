@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>めっく — AIでこれまでできなかったことを、可能にしていく。</title>
+<meta name="description" content="ITエンジニア・めっく(Co-Wels)の個人ポートフォリオ。障害当事者・ITエンジニア・障害支援職、3つの目線で障害×ITに向き合う。AI革命を目の当たりに、これまでできなかったことを可能にし、つながらなかったものをつなげていく。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================
+   TOKENS
+   ダークテック / 黒1色 + 酸性ライム1色 / タイポ主導
+   ========================================================= */
+:root{
+  --bg:#08090a;
+  --bg-2:#0b0d0e;
+  --panel:#111415;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --ink:#f1f3ec;
+  --ink-2:#cfd4c8;
+  --muted:#9aa095;
+  --dim:#7c8279;
+  --accent:#d5ff3f;
+  --accent-ink:#0a0c06;
+  --font-latin:"Space Grotesk","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --font-jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:min(1180px, 100% - 48px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-jp);
+  font-size:16px;
+  line-height:1.8;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* 背景：グリッド + ライムのグロー + グレイン */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:radial-gradient(ellipse 95% 55% at 50% 0%,#000 25%,transparent 76%);
+          mask-image:radial-gradient(ellipse 95% 55% at 50% 0%,#000 25%,transparent 76%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(52% 42% at 82% -4%,rgba(213,255,63,.13),transparent 70%),
+    radial-gradient(40% 34% at 6% 12%,rgba(255,255,255,.035),transparent 70%);
+}
+.grain{
+  position:fixed;inset:-50%;z-index:999;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}25%{transform:translate(-2%,1.5%)}
+  50%{transform:translate(1.5%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}
+}
+
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* 矢印アイコン（共通） */
+.arr{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .32s var(--ease)}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-head{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  background:rgba(8,9,10,.6);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+  transition:background .35s,border-color .35s;
+}
+.site-head.is-scrolled{background:rgba(8,9,10,.88);border-bottom-color:var(--line-2)}
+.site-head__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex:none}
+.brand__mark{
+  width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+  display:grid;place-items:center;font-weight:900;font-size:15px;line-height:1;flex:none;
+  box-shadow:0 0 24px -4px rgba(213,255,63,.55);
+}
+.brand__text{display:flex;flex-direction:column;line-height:1.2}
+.brand__name{font-weight:900;font-size:17px;letter-spacing:.02em}
+.brand__sub{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.nav{display:flex;gap:2px}
+.nav a{
+  font-family:var(--font-latin);font-weight:500;font-size:14px;color:#b6bcb2;
+  padding:8px 15px;border-radius:999px;transition:color .25s,background .25s;
+}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.head-x{
+  display:inline-flex;align-items:center;gap:8px;flex:none;
+  padding:9px 15px;border-radius:999px;background:var(--accent);color:var(--accent-ink);
+  font-family:var(--font-latin);font-weight:700;font-size:13px;letter-spacing:.01em;
+  transition:transform .25s var(--ease),box-shadow .25s;
+}
+.head-x:hover{transform:translateY(-1px);box-shadow:0 8px 24px -8px rgba(213,255,63,.6)}
+.head-x:hover .arr{transform:translate(2px,-2px)}
+.head-x .arr{width:12px;height:12px;stroke-width:1.9}
+.progress{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--accent);box-shadow:0 0 10px rgba(213,255,63,.8)}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{position:relative;overflow:hidden}
+.hero > .wrap{display:flex;flex-direction:column;min-height:100svh;padding-top:128px;position:relative;z-index:2}
+.hero__star{
+  position:absolute;right:2.5%;top:96px;z-index:1;pointer-events:none;user-select:none;
+  font-family:var(--font-latin);font-size:clamp(150px,18vw,270px);line-height:1;color:var(--accent);
+  opacity:.95;animation:spin 52s linear infinite;
+  text-shadow:0 0 90px rgba(213,255,63,.35);
+}
+.hero__meta{
+  position:absolute;right:22px;bottom:170px;z-index:2;pointer-events:none;
+  writing-mode:vertical-rl;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.32em;
+  color:#6e746b;text-transform:uppercase;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero__main{padding-bottom:clamp(40px,6vh,72px)}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:#c2c8bc;
+  padding:8px 15px 8px 13px;border:1px solid var(--line-2);border-radius:999px;background:rgba(255,255,255,.03);
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);flex:none}
+.eyebrow b{font-weight:500;color:var(--dim);margin-left:4px}
+
+.hero h1{
+  margin-top:30px;
+  font-family:var(--font-latin);font-weight:900;
+  font-size:clamp(46px,8.4vw,122px);line-height:1.02;letter-spacing:-.035em;
+  color:var(--ink);
+}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .line__in{display:block}
+.hero h1 em{
+  font-style:normal;color:var(--accent);
+  text-shadow:0 0 70px rgba(213,255,63,.4);
+}
+.hero__lead{
+  margin-top:clamp(22px,3vh,34px);
+  font-size:clamp(18px,1.75vw,24px);font-weight:700;line-height:1.75;letter-spacing:.005em;
+  color:var(--ink);max-width:32em;text-wrap:pretty;
+}
+.hero__sub{
+  margin-top:12px;font-size:15px;line-height:1.95;color:var(--muted);max-width:44em;text-wrap:pretty;
+}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,4vh,42px)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:22px;
+  border-radius:15px;padding:16px 22px 16px 24px;min-height:66px;
+  transition:transform .3s var(--ease),box-shadow .3s,background .3s,border-color .3s,color .3s;
+}
+.btn__label{display:flex;flex-direction:column;gap:3px;line-height:1.2;text-align:left}
+.btn__label strong{font-family:var(--font-latin);font-size:17px;font-weight:700;letter-spacing:-.01em}
+.btn__label small{font-size:11.5px;font-weight:500;letter-spacing:.04em;opacity:.7}
+.btn .arr{width:18px;height:18px}
+.btn--x{
+  background:var(--accent);color:var(--accent-ink);
+  padding:20px 28px 20px 30px;min-height:82px;min-width:min(320px,100%);
+  box-shadow:0 0 0 1px rgba(213,255,63,.35),0 16px 52px -14px rgba(213,255,63,.5);
+}
+.btn--x .btn__label strong{font-size:22px}
+.btn--x .btn__label small{font-size:12px;font-weight:700;opacity:.72}
+.btn--x .arr{width:22px;height:22px;stroke-width:1.8}
+.btn--x:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(213,255,63,.55),0 24px 60px -14px rgba(213,255,63,.6)}
+.btn--x:hover .arr{transform:translate(4px,-4px)}
+.btn--insta{color:var(--ink);border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+.btn--insta .btn__label strong{font-size:19px}
+.btn--insta:hover{border-color:rgba(213,255,63,.55);color:var(--accent);transform:translateY(-3px)}
+.btn--insta:hover .arr{transform:translate(4px,-4px)}
+.btn--ghost{color:var(--ink);border:1px solid var(--line-2);background:rgba(255,255,255,.03)}
+.btn--ghost .btn__label strong{font-size:19px}
+.btn--ghost:hover{border-color:rgba(213,255,63,.55);color:var(--accent);transform:translateY(-3px)}
+.btn--ghost:hover .arr{transform:translate(4px,-4px)}
+
+/* ヒーロー下端のページ内インデックス */
+.hero__index{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.idx{display:flex;flex-direction:column;gap:2px;padding:26px 24px 30px;position:relative;transition:background .3s}
+.idx + .idx{border-left:1px solid var(--line)}
+.idx:first-child{padding-left:0}
+.idx__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.idx__no{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--dim);transition:color .3s}
+.idx__arrow{color:var(--dim);transition:transform .3s var(--ease),color .3s}
+.idx__arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.idx__title{font-family:var(--font-latin);font-size:clamp(22px,2.3vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.1;transition:color .3s}
+.idx__jp{font-size:13px;color:var(--dim);margin-top:4px}
+.idx:hover{background:rgba(255,255,255,.028)}
+.idx:hover .idx__title{color:var(--accent)}
+.idx:hover .idx__no{color:var(--accent)}
+.idx:hover .idx__arrow{transform:translateY(4px);color:var(--accent)}
+
+/* =========================================================
+   TICKER
+   ========================================================= */
+.ticker{position:relative;z-index:3;overflow:hidden;background:var(--bg-2);border-block:1px solid var(--line);padding:15px 0}
+.ticker__track{display:flex;width:max-content;animation:marquee 44s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker__group{display:flex}
+.tk{display:inline-flex;align-items:center;gap:28px;padding-right:28px;white-space:nowrap;
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.14em;color:#a7ada3}
+.tk i{font-style:normal;color:var(--accent);font-family:var(--font-latin);font-size:14px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   SECTION 共通
+   ========================================================= */
+.section{padding-block:clamp(84px,10vw,136px);position:relative}
+.sec-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-bottom:clamp(44px,5vw,68px)}
+.sec-no{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;color:var(--accent)}
+.sec-head h2{font-family:var(--font-latin);font-size:clamp(36px,4.6vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.sec-jp{font-size:14px;font-weight:500;letter-spacing:.05em;color:var(--muted)}
+
+/* =========================================================
+   01 ABOUT
+   ========================================================= */
+.about{border-top:1px solid var(--line)}
+.about__grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:44px clamp(40px,6vw,96px);align-items:start}
+.about__statement{
+  font-size:clamp(28px,3.7vw,50px);font-weight:900;line-height:1.55;letter-spacing:-.015em;
+  color:var(--ink);text-wrap:pretty;
+}
+.about__statement em{
+  font-style:normal;color:var(--accent);
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em;
+  text-decoration-color:rgba(213,255,63,.35);
+}
+.about__text{font-size:15px;line-height:2.05;color:var(--muted);max-width:38ch;text-wrap:pretty}
+.about__tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.about__tags li{
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-2);
+  padding:7px 13px;border:1px solid var(--line-2);border-radius:8px;background:rgba(255,255,255,.025);
+}
+
+/* =========================================================
+   02 WORKS
+   ========================================================= */
+.works{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.012),transparent 30%)}
+.works__bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(40px,5vw,60px)}
+.works__bar .sec-head{margin-bottom:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{
+  appearance:none;cursor:pointer;background:transparent;color:var(--muted);
+  font-family:var(--font-mono);font-size:12px;letter-spacing:.03em;line-height:1;
+  padding:11px 15px;border:1px solid var(--line-2);border-radius:999px;
+  display:inline-flex;align-items:center;gap:8px;transition:color .25s,border-color .25s,background .25s;
+}
+.filter span{font-size:10.5px;opacity:.6}
+.filter:hover{color:var(--ink);border-color:rgba(255,255,255,.32)}
+.filter[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
+.filter[aria-pressed="true"] span{opacity:.7}
+
+.group + .group{margin-top:clamp(60px,6.5vw,88px)}
+.group[hidden]{display:none}
+.group__head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.group__tag{
+  display:grid;place-items:center;width:28px;height:28px;flex:none;
+  border:1px solid rgba(213,255,63,.45);border-radius:8px;color:var(--accent);
+  font-family:var(--font-mono);font-size:11.5px;font-weight:500;
+}
+.group__title{font-family:var(--font-latin);font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.group__en{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.group__line{flex:1;height:1px;background:var(--line);min-width:16px}
+.group__count{font-family:var(--font-mono);font-size:11px;color:var(--dim);letter-spacing:.08em;white-space:nowrap}
+.group__count b{color:var(--ink-2);font-weight:500}
+
+.cards{display:grid;gap:18px}
+.cards--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards--1{grid-template-columns:1fr}
+.card-wrap{display:flex;min-width:0}
+.card-wrap--full{grid-column:1/-1}
+
+.card{
+  position:relative;display:flex;flex-direction:column;flex:1;min-width:0;
+  padding:24px 24px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(21,24,25,.94),rgba(13,15,16,.94));
+  transition:transform .4s var(--ease),border-color .35s,box-shadow .4s;
+}
+.card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(280px circle at var(--mx,-999px) var(--my,-999px),rgba(213,255,63,.14),transparent 62%);
+  opacity:0;transition:opacity .4s;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(213,255,63,.42);box-shadow:0 26px 60px -34px rgba(0,0,0,.9)}
+.card:hover::before{opacity:1}
+.card__top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.card__no{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
+.card__tags{display:flex;gap:6px;flex-wrap:wrap}
+.badge{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.05em;white-space:nowrap;
+  padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;color:#aeb4aa;
+}
+.badge--wip{color:var(--accent);border-color:rgba(213,255,63,.45);background:rgba(213,255,63,.08)}
+.card__title{
+  position:relative;z-index:1;margin-top:34px;
+  font-family:var(--font-latin);font-weight:900;font-size:34px;line-height:1.14;letter-spacing:-.025em;
+  color:var(--ink);text-wrap:balance;
+}
+.card__kind{position:relative;z-index:1;margin-top:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.card__desc{position:relative;z-index:1;margin-top:14px;font-size:14.5px;line-height:1.9;color:#a9afa5;max-width:36ch;text-wrap:pretty}
+.card__link{
+  position:relative;z-index:1;margin-top:auto;padding:20px 0 19px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border-top:1px solid var(--line);margin-top:auto;
+}
+.card__link::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.card:hover .card__link::before{transform:scaleX(1)}
+.card__link span{font-size:13.5px;font-weight:700;letter-spacing:.03em;color:var(--ink-2);transition:color .3s}
+.card__link .arr{color:var(--ink-2);transition:transform .32s var(--ease),color .3s;width:15px;height:15px}
+.card:hover .card__link span{color:var(--accent)}
+.card:hover .card__link .arr{color:var(--accent);transform:translate(4px,-4px)}
+.card__link:focus-visible{outline-offset:-2px}
+
+/* 2列カード（アプリ開発）は少しゆったり */
+.cards--2 .card{padding:26px 28px 0;min-height:310px}
+.cards--2 .card__title{font-size:clamp(30px,3vw,40px);margin-top:40px}
+.cards--2 .card__desc{margin-top:12px}
+.cards--2 .card__link{padding:22px 0 21px}
+
+/* 3列カード（創作物）はコンパクトに */
+.cards--3 .card{padding:24px 22px 0;min-height:300px}
+.cards--3 .card__title{font-size:26px;margin-top:34px}
+.cards--3 .card__desc{font-size:13.5px;line-height:1.85}
+.cards--3 .card__link{padding:18px 0 17px}
+.cards--3 .card__link span{font-size:13px}
+
+/* 全幅フィーチャーカード */
+.card--feature{padding:28px 32px 0}
+.card--feature .card__title{margin-top:0}
+.feature{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,72px);align-items:end;margin-top:clamp(28px,3.5vw,44px)}
+.feature .card__kind{margin-top:12px}
+.feature .card__desc{margin-top:0;font-size:15.5px;max-width:32em}
+.card--note .card__title{font-size:clamp(44px,6vw,76px);letter-spacing:-.04em}
+.card--judge .card__title{font-size:clamp(40px,6vw,80px);letter-spacing:-.045em;line-height:.98;overflow-wrap:anywhere}
+.topics{border-top:1px solid var(--line);margin-top:4px}
+.topics li{
+  display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);
+  font-size:15.5px;font-weight:500;color:var(--ink-2);letter-spacing:.01em;
+}
+.topics li span{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);flex:none}
+
+/* スクロールリビール（JS有効時のみ） */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* =========================================================
+   03 LINKS
+   ========================================================= */
+.links{border-top:1px solid var(--line)}
+.links .sec-head{margin-bottom:22px}
+.draft-note{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:clamp(28px,3.5vw,40px);
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--dim);
+}
+.draft-note::before{content:"";width:18px;height:1px;background:var(--accent);flex:none}
+.linklist{border-top:1px solid var(--line-2)}
+.linklist__head{
+  display:grid;grid-template-columns:52px minmax(0,1fr) auto 22px;gap:20px;align-items:center;
+  padding:0 16px 14px;border-bottom:1px solid var(--line);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;
+}
+.linklist__head span:last-child{text-align:right}
+.ll a{
+  display:grid;grid-template-columns:52px minmax(0,1fr) auto 22px;gap:20px;align-items:center;
+  padding:24px 16px;border-bottom:1px solid var(--line);position:relative;
+  transition:background .3s,color .3s,padding .35s var(--ease);
+}
+.ll__idx{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--dim);transition:color .3s}
+.ll__name{font-family:var(--font-latin);font-size:clamp(19px,2.3vw,27px);font-weight:700;letter-spacing:-.015em;line-height:1.3;color:var(--ink);transition:color .3s}
+.ll__cat{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);white-space:nowrap;transition:color .3s}
+.ll .arr{width:18px;height:18px;color:var(--muted);justify-self:end;transition:transform .32s var(--ease),color .3s}
+.ll a:hover{background:var(--accent);color:var(--accent-ink);padding-left:28px;padding-right:24px}
+.ll a:hover .ll__idx{color:rgba(10,12,6,.6)}
+.ll a:hover .ll__name{color:var(--accent-ink)}
+.ll a:hover .ll__cat{color:rgba(10,12,6,.78)}
+.ll a:hover .arr{color:var(--accent-ink);transform:translate(4px,-4px)}
+.ll a:focus-visible{outline-offset:-3px;border-radius:0}
+
+/* =========================================================
+   CTA BAND
+   ========================================================= */
+.cta{position:relative;overflow:hidden;background:var(--accent);color:var(--accent-ink);padding:clamp(72px,9vw,124px) 0}
+.cta__star{
+  position:absolute;right:-50px;top:-90px;pointer-events:none;user-select:none;
+  font-family:var(--font-latin);font-size:clamp(260px,34vw,480px);line-height:1;color:var(--accent-ink);opacity:.075;
+  animation:spin 70s linear infinite reverse;
+}
+.cta__inner{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px clamp(32px,5vw,72px);align-items:end}
+.cta__eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.18em;opacity:.7;margin-bottom:20px;text-transform:uppercase}
+.cta h2{font-family:var(--font-latin);font-weight:900;font-size:clamp(34px,5.2vw,72px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.cta__side p{font-size:15.5px;line-height:1.95;color:rgba(10,12,6,.78);max-width:34ch;text-wrap:pretty}
+.btn--dark{background:var(--accent-ink);color:var(--accent);margin-top:24px;min-height:74px;padding:16px 24px 16px 26px;justify-content:space-between;width:100%;max-width:340px}
+.btn--dark .btn__label strong{font-size:20px}
+.btn--dark:hover{transform:translateY(-3px);box-shadow:0 20px 44px -16px rgba(0,0,0,.55)}
+.btn--dark:hover .arr{transform:translate(4px,-4px)}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.foot{border-top:1px solid var(--line);background:var(--bg);padding:36px 0 46px}
+.foot__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.foot .brand__sub{text-transform:none;letter-spacing:.05em;font-size:10.5px}
+.foot__meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--dim);text-align:right}
+.foot__top{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-family:var(--font-latin);font-size:12.5px;font-weight:600;letter-spacing:.02em;margin-top:6px;transition:color .25s}
+.foot__top:hover{color:var(--accent)}
+.foot__top svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* =========================================================
+   LOAD ANIMATION
+   ========================================================= */
+@keyframes lineUp{from{transform:translateY(108%)}to{transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes starIn{from{opacity:0;transform:scale(.6) rotate(-40deg)}to{opacity:.95;transform:scale(1) rotate(0)}}
+.anim{animation:rise .95s var(--ease) both;animation-delay:var(--d,0ms)}
+.hero h1 .line__in{animation:lineUp 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0ms)}
+.hero__star{animation:starIn 1.4s var(--ease) .25s both,spin 52s linear 1.6s infinite}
+.hero__index{animation:rise .95s var(--ease) .55s both}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1180px){
+  .hero__meta{display:none}
+  .cards--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .about__grid{grid-template-columns:1fr;gap:32px}
+  .about__text{max-width:52ch}
+  .card--feature{padding:24px 24px 0}
+  .feature{grid-template-columns:1fr;align-items:start;gap:20px}
+  .cta__inner{grid-template-columns:1fr;align-items:start;gap:28px}
+  .btn--dark{max-width:none}
+}
+@media (max-width:860px){
+  .nav{display:none}
+}
+@media (max-width:780px){
+  .hero > .wrap{padding-top:104px}
+  .hero__star{top:78px;right:-16px;font-size:150px;opacity:.32;text-shadow:none;animation:starIn 1.4s var(--ease) .25s both,spin 52s linear 1.6s infinite}
+  .cards--2{grid-template-columns:1fr}
+  .linklist__head{display:none}
+  .ll a{grid-template-columns:34px minmax(0,1fr) auto 18px;gap:12px;padding:20px 8px}
+  .ll__cat{display:none}
+  .ll a:hover{padding-left:14px;padding-right:10px}
+  .foot__meta{align-items:flex-start;text-align:left}
+}
+@media (max-width:640px){
+  :root{--wrap:min(1180px, 100% - 36px)}
+  .hero__index{grid-template-columns:1fr}
+  .idx{padding:18px 0 20px}
+  .idx + .idx{border-left:0;border-top:1px solid var(--line)}
+  .idx:first-child{padding-left:0}
+  .idx__top{margin-bottom:8px}
+  .idx__arrow svg{transform:rotate(-90deg)}
+  .idx:hover{background:transparent}
+  .cards--3{grid-template-columns:1fr}
+  .btn{width:100%}
+  .btn--x,.btn--ghost,.btn--insta{width:100%}
+  .btn--dark{width:100%;max-width:none}
+  .hero h1{letter-spacing:-.03em}
+  .group__en{display:none}
+  .card--feature{padding:22px 20px 0}
+  .brand__sub{display:none}
+  .cards--2 .card{padding:24px 22px 0;min-height:0}
+  .cards--2 .card__title{margin-top:30px}
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-delay:0ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;transition-delay:0ms !important}
+  .js .reveal{opacity:1;transform:none}
+  .grain{display:none}
+  .ticker__track{animation:none}
+  .hero__star,.cta__star{animation:none}
+  .hero h1 .line__in{animation:none}
+}
+
+/* =========================================================
+   ABOUT — STORY BLOCKS (厚みバージョン)
+   ========================================================= */
+.about__story{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:72px;
+}
+.story{background:var(--bg-2);padding:38px 30px 44px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;transition:background .4s}
+.story::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.story:hover{background:var(--panel)}
+.story:hover::after{transform:scaleX(1)}
+.story__no{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent)}
+.story h3{font-size:clamp(18px,1.9vw,22px);font-weight:900;line-height:1.6;letter-spacing:-.01em}
+.story p{font-size:14.5px;color:var(--muted);line-height:2.1}
+.story p b{color:var(--ink-2);font-weight:700}
+.card__sublink{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:11px 16px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted);transition:color .3s,border-color .3s,background .3s}
+.card__sublink .arr{width:14px;height:14px;flex:none}
+.card__sublink:hover{color:var(--accent);border-color:var(--accent)}
+.card__link--soon{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:12px 16px;border:1px dashed var(--line-2);border-radius:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted);cursor:default}
+.card__link--soon .arr{width:15px;height:15px;flex:none}
+.card__sublink{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:11px 16px;border:1px solid var(--line);border-radius:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;color:var(--muted);transition:color .3s,border-color .3s,background .3s}
+.card__sublink .arr{width:14px;height:14px;flex:none}
+.card__sublink:hover{color:var(--accent);border-color:var(--accent)}
+.card__link--soon{opacity:.85}
+
+/* hover時の矢印回転など既存 .card__link スタイルのうち a 要素前提のものは適用されないため、dashed 枠で「リンクではない」ことを明示 */
+
+.about__more{
+  margin-top:36px;display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--font-mono);font-size:12.5px;letter-spacing:.08em;color:var(--ink-2);
+  border-bottom:1px solid var(--line-2);padding-bottom:6px;transition:color .3s,border-color .3s;
+}
+.about__more:hover{color:var(--accent);border-color:var(--accent)}
+.about__more .arr{width:14px;height:14px}
+@media(max-width:900px){.about__story{grid-template-columns:1fr}}
+
+/* ABOUT — PATH / LENSES / CO-WELS */
+.about__path{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.path{background:var(--bg-2);padding:28px 24px 32px;display:flex;flex-direction:column;gap:12px;position:relative}
+.path__no{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--accent)}
+.path h4{font-size:15.5px;font-weight:700;line-height:1.6}
+.path p{font-size:13px;color:var(--muted);line-height:1.95}
+.about__lenses{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.lens{background:var(--panel);padding:34px 30px 38px;display:flex;flex-direction:column;gap:14px;transition:background .4s}
+.lens:hover{background:var(--bg-2)}
+.lens__no{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--accent)}
+.lens h4{font-size:clamp(17px,1.8vw,21px);font-weight:900;line-height:1.5}
+.lens p{font-size:14px;color:var(--muted);line-height:2.05}
+.lenses__note{margin-top:26px;font-size:14.5px;color:var(--ink-2);line-height:2}
+.lenses__note b{color:var(--accent)}
+.cowels{margin-top:64px;padding:clamp(34px,5vw,56px) clamp(26px,5vw,56px);border:1px solid var(--line-2);background:
+  radial-gradient(70% 120% at 0% 0%,rgba(213,255,63,.08),transparent 60%),var(--bg-2);position:relative;overflow:hidden}
+.cowels__eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.cowels__lead{margin-top:18px;font-size:clamp(21px,2.8vw,32px);font-weight:900;line-height:1.7;letter-spacing:-.01em}
+.cowels__lead em{font-style:normal;color:var(--accent)}
+.cowels__sub{margin-top:18px;font-size:14.5px;color:var(--muted);line-height:2.1;max-width:46em}
+.mission{margin-top:40px;padding:clamp(30px,4.5vw,48px) clamp(26px,5vw,56px);border:1px solid var(--line-2);background:radial-gradient(70% 130% at 100% 100%,rgba(213,255,63,.09),transparent 62%),var(--bg-2)}
+.mission__eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.mission__lead{margin-top:18px;font-size:clamp(22px,3vw,34px);font-weight:900;line-height:1.7;letter-spacing:-.01em}
+.mission__lead em{font-style:normal;color:var(--accent)}
+.mission__sub{margin-top:18px;font-size:14.5px;color:var(--muted);line-height:2.1;max-width:46em}
+.mission__sub b{color:var(--ink-2)}
+@media(max-width:900px){
+  .about__path{grid-template-columns:1fr}
+  .about__lenses{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body id="top">
+<span class="grain" aria-hidden="true"></span>
+
+<!-- ============ HEADER ============ -->
+<header class="site-head" id="site-head">
+  <div class="wrap site-head__inner">
+    <a class="brand" href="#top" aria-label="めっく ページ先頭へ">
+      <span class="brand__mark" aria-hidden="true">め</span>
+      <span class="brand__text">
+        <span class="brand__name">めっく</span>
+        <span class="brand__sub">mekku / IT engineer</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#links">Links</a>
+    </nav>
+        <a class="head-x" href="https://x.com/mekkk_1234" target="_blank" rel="noopener">
+      X (Twitter)
+      <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+    </a>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" data-screen-label="Hero">
+  <span class="hero__star" aria-hidden="true">＊</span>
+  <span class="hero__meta" aria-hidden="true">Katachi ni suru — Draft v0.1</span>
+
+  <div class="wrap">
+    <div class="hero__main">
+      <p class="eyebrow anim" style="--d:80ms">めっく<b>／ ITエンジニア</b></p>
+
+      <h1>
+        <span class="line"><span class="line__in" style="--d:140ms">思いついたら、</span></span>
+        <span class="line"><span class="line__in" style="--d:250ms"><em>かたち</em>にする。</span></span>
+      </h1>
+
+      <p class="hero__lead anim" style="--d:460ms">
+        AIで、これまでできなかったことを可能にしていく。
+      </p>
+      <p class="hero__sub anim" style="--d:540ms">
+        障害×ITを3つの目線で見る、めっくのポートフォリオ。アプリ、記事。SNSに散らばっていた成果物を、このページひとつに集めました。
+      </p>
+
+      <div class="hero__cta anim" style="--d:640ms">
+                <a class="btn btn--x" href="https://x.com/mekkk_1234" target="_blank" rel="noopener">
+          <span class="btn__label">
+            <strong>X (Twitter)</strong>
+            <small>@mekkk_1234 をフォロー</small>
+          </span>
+          <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+        </a>
+                <a class="btn btn--ghost" href="https://note.com/mekkk_cowels" target="_blank" rel="noopener">
+          <span class="btn__label">
+            <strong>note</strong>
+            <small>記事を読む</small>
+          </span>
+          <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+        </a>
+        <a class="btn btn--insta" href="https://www.instagram.com/631220.kaz/" target="_blank" rel="noopener">
+          <span class="btn__label">
+            <strong>Instagram</strong>
+            <small>@631220.kaz をフォロー</small>
+          </span>
+          <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <nav class="hero__index" aria-label="ページ内メニュー">
+      <a class="idx" href="#about">
+        <span class="idx__top">
+          <span class="idx__no">01</span>
+          <span class="idx__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></span>
+        </span>
+        <span class="idx__title">About</span>
+        <span class="idx__jp">自己紹介</span>
+      </a>
+      <a class="idx" href="#works">
+        <span class="idx__top">
+          <span class="idx__no">02</span>
+          <span class="idx__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></span>
+        </span>
+        <span class="idx__title">Works</span>
+        <span class="idx__jp">成果物ギャラリー</span>
+      </a>
+      <a class="idx" href="#links">
+        <span class="idx__top">
+          <span class="idx__no">03</span>
+          <span class="idx__arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></span>
+        </span>
+        <span class="idx__title">Links</span>
+        <span class="idx__jp">リンク集</span>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <div class="ticker__group">
+      <span class="tk"><i>＊</i>Tsumugu</span>
+      <span class="tk"><i>＊</i>kintone プラグイン</span>
+      <span class="tk"><i>＊</i>note</span>
+      <span class="tk"><i>＊</i>JudgeCraft</span>
+    </div>
+    <div class="ticker__group">
+      <span class="tk"><i>＊</i>Tsumugu</span>
+      <span class="tk"><i>＊</i>kintone プラグイン</span>
+      <span class="tk"><i>＊</i>note</span>
+      <span class="tk"><i>＊</i>JudgeCraft</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 01 ABOUT ============ -->
+<section class="section about" id="about" data-screen-label="01 About">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">01</span>
+      <h2>About</h2>
+      <span class="sec-jp">自己紹介</span>
+    </div>
+
+    <div class="about__grid">
+      <p class="about__statement reveal">
+        障害×ITを、<em>3つの目線</em>から見られる人でいたい。
+      </p>
+
+      <div class="about__side reveal" style="--d:120ms">
+        <p class="about__text">
+          新卒で商社や銀行の基幹システム開発に携わったあと、病気の治療とリハビリでキャリアを離れ、就労支援B型事業所の支援員をへて、RPOの会社でITの世界に戻ってきました。障害当事者、ITエンジニア、障害支援職——3つの立場を実際に生きたからこそ持てる目線。それがめっくという人の、いちばんの価値観です。
+        </p>
+        <ul class="about__tags" aria-label="取り組んでいる領域">
+          <li>アプリ開発</li>
+          <li>記事・発信</li>
+          <li>プロジェクト</li>
+          <li>AI活用</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 歩んできた道 -->
+    <div class="about__path">
+      <div class="path reveal">
+        <span class="path__no">PATH 01</span>
+        <h4>商社・銀行の<br>基幹システム開発</h4>
+        <p>新卒でITの世界へ。商社の基幹システム開発や、銀行のシステム開発プロジェクトを経験して、エンジニアとしての土台をつくる。</p>
+      </div>
+      <div class="path reveal" style="--d:80ms">
+        <span class="path__no">PATH 02</span>
+        <h4>治療と<br>リハビリの時期</h4>
+        <p>こころの病気の治療とリハビリのため、キャリアに一定期間の空白が。ただし止まっていた間に見えたことも、あとから効いてくる。</p>
+      </div>
+      <div class="path reveal" style="--d:160ms">
+        <span class="path__no">PATH 03</span>
+        <h4>就労支援B型事業所の<br>支援員</h4>
+        <p>ご縁があって、支えられる側だった立場から、支える側へ。障害のある人の就労を支援する仕事をしばらく続けた。</p>
+      </div>
+      <div class="path reveal" style="--d:240ms">
+        <span class="path__no">PATH 04</span>
+        <h4>RPOの会社で<br>ITの世界に復帰</h4>
+        <p>エンジニアとして現場に戻り、主に業務自動化と改善を担う。「この作業、なくせないか？」を積み重ねて、組織の働き方を良くする仕事を続けている。</p>
+      </div>
+    </div>
+
+    <!-- 3つの目線 -->
+    <div class="about__lenses">
+      <div class="lens reveal">
+        <span class="lens__no">LENS 01</span>
+        <h4>障害当事者の目線</h4>
+        <p>治療やリハビリ、休職と復職を自分ごととして経験している。「つらいときに何があると助かるか」を、理想論ではなく体感で知っている。</p>
+      </div>
+      <div class="lens reveal" style="--d:90ms">
+        <span class="lens__no">LENS 02</span>
+        <h4>ITエンジニアの目線</h4>
+        <p>基幹システムの現場から個人開発まで。思いついたものを実際に形にして動かせる人間でありたい、と思い続けている。</p>
+      </div>
+      <div class="lens reveal" style="--d:180ms">
+        <span class="lens__no">LENS 03</span>
+        <h4>障害支援職の目線</h4>
+        <p>B型事業所の支援員として、支援する側の言葉も知っている。当事者の気持ちと、支援する側の事情、その両方を翻訳できる。</p>
+      </div>
+    </div>
+    <p class="lenses__note reveal">この3つが重なる場所にしか見えないものをつくりたい。<b>障害×IT</b>が、私の価値観です。</p>
+
+    <!-- Co-Wels の思想 -->
+    <div class="cowels reveal">
+      <p class="cowels__eyebrow">Co-Wels — 名前の由来</p>
+      <p class="cowels__lead">
+        <em>Co</em>(つなぐ)× <em>Wells</em>(ウェルネス)。<br>
+        生きづらさを抱える人のために、何かと何かをつなげていく。
+      </p>
+      <p class="cowels__sub">
+        SNSアカウントの「Co-Wels」は、ウェルネスとコネクトをつなげた造語。技術と、当事者の経験と、支援の視点と。何かと何かをつなぐたびに、生きづらさが少し緩む——そう信じているから。
+      </p>
+    </div>
+
+    <!-- Mission -->
+    <div class="mission reveal">
+      <p class="mission__eyebrow">Mission — いま、やり続けたいこと</p>
+      <p class="mission__lead">
+        <em>AI革命</em>を、この目で見てきた。<br>エンジニアだった魂が、また燃えている。
+      </p>
+      <p class="mission__sub">
+        RPOの会社では、主に業務自動化と改善に携わってきた。「この作業、なくせないか？」を積み重ねる日々の延長線上で、昨今のAIの進化を目の当たりにして、元来のエンジニア気質が爆発した。いま考えているのは、<b>AIを業務にどう適用するか</b>。そして、これまで<b>「当たり前に不可能」だったロジックを「当たり前に可能」</b>にできないか、ということ。かつて「できなかった」が「できる」へ変わり、「つながっていなかった」が「つながる」になっていく。AIでこれまでできなかったことを可能にしていく。これまでつながらなかったものをつなげていく。——それが、いまのめっくがやり続けたいことです。
+      </p>
+    </div>
+
+    <div class="about__story">
+      <div class="story reveal">
+        <span class="story__no">STORY 01</span>
+        <h3>障害者雇用の現場で、<br>考えている</h3>
+        <p>noteの代表記事は<b>「障がい者雇用で栄転して、崩れた。」</b>。障害者雇用のリアルを、他人事ではなく自分ごととして書いています。いい格好より、本当のこと。</p>
+      </div>
+      <div class="story reveal" style="--d:90ms">
+        <span class="story__no">STORY 02</span>
+        <h3>Gensparkを、<br>とてつもない勢いで使う</h3>
+        <p>調査、記事執筆、アイキャッチ生成、アプリ開発まで。思いついたらその日のうちに形にする。<b>「AIでここまで回る」という生きた実例</b>でありたいと思っています。</p>
+      </div>
+      <div class="story reveal" style="--d:180ms">
+        <span class="story__no">STORY 03</span>
+        <h3>だから、<br>なんでも形にできる</h3>
+        <p>アプリも書く。記事も書く。プロジェクトも進める。ジャンルはバラバラに見えて、やっていることはひとつ——<b>「思いついたものを、世に出す」</b>。このサイトは、そのすべての入口です。</p>
+      </div>
+    </div>
+
+    <a class="about__more" href="https://note.com/mekkk_cowels" target="_blank" rel="noopener">
+      noteで、続きを読む
+      <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 02 WORKS ============ -->
+<section class="section works" id="works" data-screen-label="02 Works">
+  <div class="wrap">
+    <div class="works__bar">
+      <div class="sec-head reveal">
+        <span class="sec-no">02</span>
+        <h2>Works</h2>
+        <span class="sec-jp">成果物ギャラリー</span>
+      </div>
+
+      <div class="filters reveal" style="--d:100ms" role="group" aria-label="カテゴリで絞り込む">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">すべて <span>4</span></button>
+        <button class="filter" type="button" data-filter="ongoing" aria-pressed="false">進行中 <span>1</span></button>
+        <button class="filter" type="button" data-filter="app" aria-pressed="false">アプリ開発 <span>2</span></button>
+        <button class="filter" type="button" data-filter="writing" aria-pressed="false">記事・発信 <span>1</span></button>
+      </div>
+    </div>
+
+    <!-- A. 現在進行プロジェクト -->
+    <div class="group" data-cat="ongoing">
+      <div class="group__head reveal">
+        <span class="group__tag" aria-hidden="true">A</span>
+        <h3 class="group__title">現在進行プロジェクト</h3>
+        <span class="group__en">Ongoing Project</span>
+        <span class="group__line" aria-hidden="true"></span>
+        <span class="group__count"><b>1</b> ITEM</span>
+      </div>
+      <div class="cards">
+        <div class="card-wrap card-wrap--full reveal">
+          <article class="card card--feature">
+            <div class="card__top">
+              <span class="card__no">W-01</span>
+              <span class="card__tags">
+                <span class="badge">スマホアプリ</span>
+                <span class="badge badge--wip">開発中</span>
+              </span>
+            </div>
+            <div class="feature">
+              <div class="feature__lead">
+                <h4 class="card__title">Tsumugu</h4>
+                <p class="card__kind">現在メインで進行中</p>
+              </div>
+              <p class="card__desc">スマホアプリ「Tsumugu」。いま一番力を入れて開発しているプロジェクトです。公開したら、まずXでお知らせします。</p>
+            </div>
+            <span class="card__link card__link--soon" aria-label="Tsumugu は開発中です">
+              <span>開発中 — 公開までお楽しみに</span>
+              <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5.2v2.8l2 1.6"/></svg>
+            </span>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. アプリ開発 -->
+    <div class="group" data-cat="app">
+      <div class="group__head reveal">
+        <span class="group__tag" aria-hidden="true">B</span>
+        <h3 class="group__title">アプリ開発</h3>
+        <span class="group__en">App Development</span>
+        <span class="group__line" aria-hidden="true"></span>
+        <span class="group__count"><b>2</b> ITEMS</span>
+      </div>
+      <div class="cards cards--2">
+
+        <div class="card-wrap reveal">
+          <article class="card">
+            <div class="card__top">
+              <span class="card__no">W-02</span>
+              <span class="card__tags">
+                <span class="badge">kintone プラグイン</span>
+              </span>
+            </div>
+            <h4 class="card__title">kintone プラグイン</h4>
+            <p class="card__desc">kintone 向けに開発したプラグイン。配布サイトで公開しています。</p>
+            <a class="card__link" href="https://kazuya-wings.github.io/kintone-plugin-site/" target="_blank" rel="noopener">
+              <span>詳しく見る − 配布サイト</span>
+              <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <div class="card-wrap reveal" style="--d:90ms">
+          <article class="card">
+            <div class="card__top">
+              <span class="card__no">W-03</span>
+              <span class="card__tags">
+                <span class="badge">アプリ</span>
+              </span>
+            </div>
+            <h4 class="card__title">JudgeCraft</h4>
+            <p class="card__desc">第一弾はいったん着地。開発の経緯はnoteにまとめています。</p>
+            <a class="card__link" href="https://judgecraft.streamlit.app/" target="_blank" rel="noopener">
+              <span>詳しく見る − JudgeCraft</span>
+              <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+            </a>
+            <a class="card__sublink" href="https://note.com/mekkk_cowels/n/n0cb5dcdaf2db" target="_blank" rel="noopener">
+              <span>開発経緯をnoteで読む</span>
+              <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+            </a>
+          </article>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- C. 記事・発信 -->
+    <div class="group" data-cat="writing">
+      <div class="group__head reveal">
+        <span class="group__tag" aria-hidden="true">C</span>
+        <h3 class="group__title">記事・発信</h3>
+        <span class="group__en">Writing</span>
+        <span class="group__line" aria-hidden="true"></span>
+        <span class="group__count"><b>1</b> ITEM</span>
+      </div>
+      <div class="cards">
+        <div class="card-wrap card-wrap--full reveal">
+          <article class="card card--feature card--note">
+            <div class="card__top">
+              <span class="card__no">W-04</span>
+              <span class="card__tags"><span class="badge">note</span></span>
+            </div>
+            <div class="feature">
+              <div class="feature__lead">
+                <h4 class="card__title">note</h4>
+                <p class="card__kind">発信していること</p>
+              </div>
+              <ol class="topics">
+                <li><span>01</span>AI関連の考察</li>
+                <li><span>02</span>初心者向けのエンジニア教材</li>
+                <li><span>03</span>図解解説</li>
+              </ol>
+            </div>
+            <a class="card__link" href="https://note.com/mekkk_cowels" target="_blank" rel="noopener">
+              <span>詳しく見る − note の記事一覧</span>
+              <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </div>
+
+<!-- ============ 03 LINKS ============ -->
+<section class="section links" id="links" data-screen-label="03 Links">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-no">03</span>
+      <h2>Links</h2>
+      <span class="sec-jp">リンク集</span>
+    </div>
+    <p class="draft-note reveal">Tsumuguは開発中。公開までの進捗はXで発信しています。</p>
+
+    <div class="linklist reveal" style="--d:80ms">
+      <div class="linklist__head" aria-hidden="true">
+        <span>No.</span><span>Name</span><span>Category</span><span>↗</span>
+      </div>
+      <ul>
+                <li class="ll">
+          <a href="https://x.com/mekkk_1234" target="_blank" rel="noopener">
+            <span class="ll__idx">01</span>
+            <span class="ll__name">X (Twitter) @mekkk_1234</span>
+            <span class="ll__cat">SNS</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+          </a>
+        </li>
+        <li class="ll">
+          <a href="https://www.instagram.com/631220.kaz/" target="_blank" rel="noopener">
+            <span class="ll__idx">02</span>
+            <span class="ll__name">Instagram @631220.kaz</span>
+            <span class="ll__cat">SNS</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+          </a>
+        </li>
+        <li class="ll">
+          <a href="https://note.com/mekkk_cowels" target="_blank" rel="noopener">
+            <span class="ll__idx">03</span>
+            <span class="ll__name">note</span>
+            <span class="ll__cat">記事・発信</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+          </a>
+        </li>
+        <!-- Tsumuguは開発中のためリンクなし -->
+        <li class="ll">
+          <div style="display:grid;grid-template-columns:52px minmax(0,1fr) auto 22px;gap:20px;align-items:center;padding:24px 16px;border-bottom:1px solid var(--line)">
+            <span class="ll__idx">04</span>
+            <span class="ll__name">Tsumugu <em style="font-family:var(--font-mono);font-size:11px;color:var(--accent);font-style:normal;letter-spacing:.08em">— COMING SOON</em></span>
+            <span class="ll__cat">アプリ開発</span>
+            <span aria-hidden="true"></span>
+          </div>
+        </li>
+        <li class="ll">
+          <a href="https://kazuya-wings.github.io/kintone-plugin-site/" target="_blank" rel="noopener">
+            <span class="ll__idx">05</span>
+            <span class="ll__name">kintone プラグイン</span>
+            <span class="ll__cat">アプリ開発</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+          </a>
+        </li>
+        <li class="ll">
+          <a href="https://judgecraft.streamlit.app/" target="_blank" rel="noopener">
+            <span class="ll__idx">06</span>
+            <span class="ll__name">JudgeCraft</span>
+            <span class="ll__cat">プロジェクト</span>
+            <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta" data-screen-label="CTA — Follow on X" aria-labelledby="cta-title">
+  <span class="cta__star" aria-hidden="true">＊</span>
+  <div class="wrap cta__inner">
+    <div class="reveal">
+      <p class="cta__eyebrow">Follow on X</p>
+      <h2 id="cta-title">新しい思いつきは、<br>Xに置いていきます。</h2>
+    </div>
+    <div class="cta__side reveal" style="--d:120ms">
+      <p>フォローしておくと、次の成果物がいちばん先に届きます。</p>
+            <a class="btn btn--dark" href="https://x.com/mekkk_1234" target="_blank" rel="noopener">
+        <span class="btn__label">
+          <strong>X (Twitter) をフォロー</strong>
+          <small>@mekkk_1234</small>
+        </span>
+        <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <a class="brand" href="#top" aria-label="ページ先頭へ戻る">
+      <span class="brand__mark" aria-hidden="true">め</span>
+      <span class="brand__text">
+        <span class="brand__name">めっく</span>
+        <span class="brand__sub">ITエンジニア ／ Portfolio 2026</span>
+      </span>
+    </a>
+    <div class="foot__meta">
+      <span>© 2026 めっく</span>
+      <span>DRAFT v0.1 — リンクは仮の # です</span>
+      <a class="foot__top" href="#top">
+        ページ先頭へ
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- スクロールリビール（IO + 自前判定 + フェイルセーフ） ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+  function showAll(){ revealEls.forEach(function(el){ el.classList.add('in'); }); }
+
+  if (!('IntersectionObserver' in window) || reduce) {
+    showAll();
+  } else {
+    var ioFired = false;
+
+    var io = new IntersectionObserver(function(entries){
+      ioFired = true;
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+
+    /* 自前判定：画面内（下端手前）にある .reveal を表示する。IO に依存しない。 */
+    function showInView(){
+      var h = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(function(el){
+        if (el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < h * 0.96 && r.bottom > 0) el.classList.add('in');
+      });
+    }
+
+    showInView();
+    window.addEventListener('load', showInView);
+    window.addEventListener('pageshow', showInView);
+
+    var scrollTick = false;
+    function onRevealScroll(){
+      if (scrollTick) return;
+      scrollTick = true;
+      setTimeout(function(){ showInView(); scrollTick = false; }, 90);
+    }
+    window.addEventListener('scroll', onRevealScroll, { passive: true });
+    window.addEventListener('resize', onRevealScroll);
+
+    /* フェイルセーフ：IO が一度も発火しない環境では、一定時間後に全量表示 */
+    setTimeout(function(){
+      if (!ioFired) showAll();
+    }, 1400);
+  }
+
+  /* ---------- カードのポインタ追従グロー ---------- */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- カテゴリ絞り込み ---------- */
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var groups  = Array.prototype.slice.call(document.querySelectorAll('.group'));
+
+  function applyFilter(cat){
+    var visibleWraps = [];
+    groups.forEach(function(g){
+      var show = (cat === 'all') || (g.getAttribute('data-cat') === cat);
+      g.hidden = !show;
+      if (show) {
+        visibleWraps = visibleWraps.concat(
+          Array.prototype.slice.call(g.querySelectorAll('.card-wrap'))
+        );
+      }
+    });
+    // 表示されたカードを順にフェードイン（rAF に依存しない）
+    setTimeout(function(){
+      visibleWraps.forEach(function(w, i){
+        w.style.transitionDelay = (i * 55) + 'ms';
+        w.classList.add('in');
+      });
+    }, 30);
+  }
+
+  filters.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filters.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyFilter(btn.getAttribute('data-filter'));
+    });
+  });
+
+  /* ---------- ヘッダー：スクロール状態 + プログレスバー ---------- */
+  var head = document.getElementById('site-head');
+  var bar  = document.getElementById('progress');
+  var ticking = false;
+
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || window.pageYOffset;
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      head.classList.toggle('is-scrolled', y > 12);
+      bar.style.width = Math.min(100, (y / max) * 100) + '%';
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
