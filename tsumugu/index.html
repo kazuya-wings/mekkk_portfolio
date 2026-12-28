@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tsumugu — バラバラな言葉が、あなたになる。</title>
+<meta name="description" content="日記のように書き散らした言葉を紡いで、その人の「自分」をみつける。開発中のスマホアプリ Tsumugu(紡ぐ)。進捗はXで発信中。">
+<meta property="og:title" content="Tsumugu — バラバラな言葉が、あなたになる。">
+<meta property="og:description" content="日々つぶやいた言葉を記録して、AIが読み返して洞察を届ける。自分で気づけなかった自分の感情に出会えるアプリを、つくっています。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090a;--bg-2:#0b0d0e;--panel:#111415;
+  --line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
+  --ink:#f1f3ec;--ink-2:#cfd4c8;--muted:#9aa095;--dim:#7c8279;
+  --accent:#d5ff3f;--accent-ink:#0a0c06;
+  --font-jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --font-latin:"Space Grotesk","Zen Kaku Gothic New",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --wrap:min(1080px,100% - 44px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-jp);font-size:16px;line-height:1.9;letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:var(--wrap);margin-inline:auto}
+
+/* 背景: 糸のグロー */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(55% 40% at 85% -5%,rgba(213,255,63,.12),transparent 70%),
+             radial-gradient(45% 35% at 5% 30%,rgba(255,255,255,.035),transparent 70%)}
+
+/* ============ HEADER ============ */
+.head{position:sticky;top:0;z-index:50;background:rgba(8,9,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head__in{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:14px}
+.brand__mark{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand__name{font-family:var(--font-latin);font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand__sub{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.head__x{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s}
+.head__x:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(213,255,63,.55)}
+.arr{width:14px;height:14px}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:clamp(70px,12vh,130px) 0 clamp(56px,9vh,90px);overflow:hidden}
+.hero__badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(213,255,63,.4);border-radius:999px;padding:8px 18px}
+.hero__badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{margin-top:30px;font-size:clamp(56px,12vw,132px);font-weight:900;line-height:1.12;letter-spacing:-.02em}
+.hero h1 .lime{color:var(--accent)}
+.hero__copy{margin-top:26px;font-size:clamp(18px,2.6vw,26px);font-weight:700;color:var(--ink-2)}
+.hero__sub{margin-top:14px;max-width:34em;color:var(--muted);font-size:15px}
+/* 糸の装飾 */
+.threads{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.6}
+.threads path{fill:none;stroke:rgba(213,255,63,.35);stroke-width:1;stroke-dasharray:6 10;animation:flow 26s linear infinite}
+.threads path:nth-child(2){stroke:rgba(255,255,255,.14);animation-duration:34s}
+.threads path:nth-child(3){stroke:rgba(213,255,63,.18);animation-duration:42s}
+@keyframes flow{to{stroke-dashoffset:-800}}
+
+/* ============ SECTION 共通 ============ */
+.section{padding:clamp(64px,10vh,110px) 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent)}
+.h2{margin-top:20px;font-size:clamp(27px,4.4vw,44px);font-weight:900;line-height:1.5;letter-spacing:-.01em}
+.h2 em{font-style:normal;color:var(--accent)}
+.prose{margin-top:26px;max-width:42em;color:var(--ink-2);font-size:15.5px}
+.prose p+p{margin-top:1.6em}
+.prose b{color:var(--ink)}
+.prose .small{color:var(--muted);font-size:14px}
+
+/* 始まりの物語: タイムライン */
+.origin{display:grid;grid-template-columns:1px 1fr;gap:0 34px;margin-top:44px}
+.origin__line{background:linear-gradient(var(--line-2),var(--accent),var(--line-2));border-radius:2px}
+.origin__steps{display:flex;flex-direction:column;gap:34px}
+.step{position:relative;padding-left:26px}
+.step::before{content:"";position:absolute;left:-38px;top:10px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.step__tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.step h3{margin-top:8px;font-size:clamp(18px,2.2vw,22px);font-weight:900;line-height:1.6}
+.step p{margin-top:10px;font-size:14.5px;color:var(--muted);line-height:2.05;max-width:40em}
+.step p b{color:var(--ink-2)}
+
+/* 紡ぐとは */
+.spin{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);align-items:center;margin-top:10px}
+.spin__art{border:1px solid var(--line);border-radius:20px;background:var(--bg-2);padding:26px}
+.spin__art svg{width:100%;height:auto}
+.spin__art .l1,.spin__art .l2,.spin__art .l3,.spin__art .l4{fill:none;stroke-width:1.4;stroke-dasharray:5 9;animation:flow 22s linear infinite}
+.spin__art .l1{stroke:rgba(213,255,63,.7)}
+.spin__art .l2{stroke:rgba(213,255,63,.45)}
+.spin__art .l3{stroke:rgba(255,255,255,.35)}
+.spin__art .l4{stroke:rgba(255,255,255,.18)}
+.spin__caption{margin-top:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:var(--dim);text-align:center}
+
+/* ミッション */
+.mission{border:1px solid var(--line-2);border-radius:22px;padding:clamp(32px,5vw,60px);background:radial-gradient(70% 130% at 100% 100%,rgba(213,255,63,.09),transparent 62%),var(--bg-2)}
+.mission__lead{margin-top:22px;font-size:clamp(23px,3.4vw,40px);font-weight:900;line-height:1.7}
+.mission__lead .strike{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(213,255,63,.7);text-decoration-thickness:3px}
+.mission__lead .lime{color:var(--accent)}
+.mission__sub{margin-top:20px;max-width:44em;color:var(--muted);font-size:14.5px}
+
+/* CTA */
+.cta{text-align:center}
+.cta .h2{margin-inline:auto}
+.cta__note{margin-top:16px;color:var(--muted);font-size:14px}
+.btn-row{margin-top:34px;display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s}
+.btn--lime{background:var(--accent);color:var(--accent-ink)}
+.btn--lime:hover{transform:translateY(-3px);box-shadow:0 18px 44px -12px rgba(213,255,63,.6)}
+.btn--ghost{border:1px solid var(--line-2);color:var(--ink)}
+.btn--ghost:hover{border-color:rgba(213,255,63,.55);color:var(--accent);transform:translateY(-3px)}
+
+/* FOOTER */
+.foot{border-top:1px solid var(--line);padding:34px 0 44px}
+.foot__in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:12.5px}
+.foot a{border-bottom:1px solid var(--line-2);transition:color .3s}
+.foot a:hover{color:var(--accent)}
+
+@media(max-width:760px){
+  .origin{grid-template-columns:1px 1fr;gap:0 22px}
+  .step::before{left:-33px}
+  .spin{grid-template-columns:1fr}
+  .brand__sub{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="head">
+  <div class="wrap head__in">
+    <a class="brand" href="#top">
+      <span class="brand__mark" aria-hidden="true">紡</span>
+      <span>
+        <span class="brand__name">Tsumugu</span>
+        <span class="brand__sub">spin words into self</span>
+      </span>
+    </a>
+    <a class="head__x" href="https://x.com/mekkk_1234" target="_blank" rel="noopener">
+      Xで進捗をみる
+      <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="threads" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-50 80 C 300 60, 500 300, 700 320 S 1100 260, 1260 300"/>
+    <path d="M-50 260 C 250 240, 480 120, 720 240 S 1080 420, 1260 380"/>
+    <path d="M-50 460 C 320 500, 560 260, 820 300 S 1120 480, 1260 440"/>
+  </svg>
+  <div class="wrap">
+    <span class="hero__badge"><i></i>開発中 — Coming Soon</span>
+    <h1>バラバラな言葉が、<br><span class="lime">あなた</span>になる。</h1>
+    <p class="hero__copy">日々、口から出た言葉を、そのまま紡ぐ。</p>
+    <p class="hero__sub">Tsumugu(紡ぐ)は、開発中のスマホアプリ。テキストでも、話すように声でも。残した言葉をAIが読み返して、洞察を届ける。自分でも気づかなかった自分の感情と出会えるように。</p>
+  </div>
+</section>
+
+<!-- ============ 始まりの物語 ============ -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Origin — なぜ、つくるのか</p>
+    <h2 class="h2">10年、言葉を<br><em>もったいない</em>と思い続けてきた。</h2>
+
+    <div class="origin">
+      <div class="origin__line" aria-hidden="true"></div>
+      <div class="origin__steps">
+        <div class="step">
+          <span class="step__tag">Step 01 — 10年以上の続き</span>
+          <h3>自助グループで、日々言葉が出ていく</h3>
+          <p>自身は自助グループに10年以上いる。その日自分の口から出る言葉には、その日しかない思いが混ざっている。どこかへ置いていかれるのは、それはそれでいい——でも、<b>もったいない</b>と思っていた。</p>
+        </div>
+        <div class="step">
+          <span class="step__tag">Step 02 — 日記の壁</span>
+          <h3>続かないものは、記録にならない</h3>
+          <p>じゃあ書き残せばいいのかというと、壁はふたつあった。日記は<b>続かない</b>し、続いても<b>読み返すコスト</b>が大きすぎる。溜まった文字を、自分で全部見直すのは無理だ。</p>
+        </div>
+        <div class="step">
+          <span class="step__tag">Step 03 — 実際にやった</span>
+          <h3>話せるなら、残せる——音声入力という工夫</h3>
+          <p>そこで、ハードルを下げた。テキストで書いてもいいし、<b>話すように声で残してもいい</b>。続けやすさを入力側で設計した。そのうえで、溜めた言葉をAIに読み返してもらい、洞察をもらう——これを実際にやってみたら、自分では絶対に気づけなかった自分の感情が、返ってきた。</p>
+        </div>
+        <div class="step">
+          <span class="step__tag">Step 04 — 壁と、決意</span>
+          <h3>月4,000円以上の壁を、なくしたい</h3>
+          <p>これはGenspark(有料プラン)で実現できた体験。でも、月4,000円以上払わないと届かないのは、もったいない。<b>もっと少ないコストで、たくさんの人へ。</b>——それが、Tsumuguをつくる理由です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 紡ぐとは ============ -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Concept — 紡ぐとは</p>
+    <h2 class="h2">散らばった糸は、<br>より合わせれば<em>強い糸</em>になる。</h2>
+
+    <div class="spin" style="margin-top:40px">
+      <div class="prose">
+        <p>「紡ぐ」は、バラバラの糸をより合わせて、<b>ひとつの強い糸</b>にすること。</p>
+        <p>その日その日の口から出た言葉は、たいていバラバラだ。朝の愚痴、通勤中の独り言、夜ふと浮かんだ不安。ひとつひとつは細い糸で、置いていかれやすい。</p>
+        <p>Tsumuguは、それらを記録して紡ぐ。読み返すのはあなたじゃなくてAI。入力はテキストでも、声でも——<b>続けられる形で残せる</b>ようにした。より合わさった糸の先には、<b>書き散らした言葉の中にしか現れない「自分」</b>がいる。</p>
+        <p class="small">日記のようにバラバラになった言葉を紡いで、その人の「自分」をみつけてほしい。——それが、このアプリのいちばん深い願いです。</p>
+      </div>
+      <div class="spin__art" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <!-- ① 散らばった言葉(左) -->
+          <text x="12" y="34" font-family="Zen Kaku Gothic New, sans-serif" font-size="10" fill="#7c8279" opacity=".9">今日のつぶやき</text>
+          <text x="12" y="104" font-family="Zen Kaku Gothic New, sans-serif" font-size="10" fill="#7c8279" opacity=".9">朝の愚痴</text>
+          <text x="12" y="188" font-family="Zen Kaku Gothic New, sans-serif" font-size="10" fill="#7c8279" opacity=".9">夜ふと浮かんだ不安</text>
+          <text x="12" y="262" font-family="Zen Kaku Gothic New, sans-serif" font-size="10" fill="#7c8279" opacity=".9">どこかの独り言</text>
+          <!-- ② すべて1点(KNOT)に収束する糸 -->
+          <path class="l1" d="M110 30 C 190 40, 230 130, 282 148"/>
+          <path class="l2" d="M100 100 C 180 110, 230 140, 282 148"/>
+          <path class="l3" d="M100 184 C 180 176, 230 156, 282 148"/>
+          <path class="l4" d="M110 258 C 190 246, 230 166, 282 148"/>
+          <!-- ③ 収束点(より目) -->
+          <circle cx="282" cy="148" r="10" fill="none" stroke="#d5ff3f" stroke-width="1.4"/>
+          <circle cx="282" cy="148" r="4" fill="#d5ff3f"/>
+          <text x="262" y="126" font-family="JetBrains Mono, monospace" font-size="9" fill="#d5ff3f" letter-spacing="1">KNOT</text>
+          <!-- ④ ひとつの強い糸が「自分」へ -->
+          <path class="l1" d="M292 148 L 372 148" style="stroke-width:2.6;stroke-dasharray:none"/>
+          <circle cx="376" cy="148" r="7" fill="#d5ff3f"/>
+          <text x="352" y="126" font-family="JetBrains Mono, monospace" font-size="10" fill="#9aa095">SELF</text>
+        </svg>
+        <p class="spin__caption">散らばる糸(言葉)が、より目に集まって、ひとりの「自分」になる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ つくる人 ============ -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Maker — つくる人</p>
+    <h2 class="h2">3つの立場を生きた者が、<br>つくっている。</h2>
+    <div class="prose">
+      <p>つくっているのは、めっく(Co-Wels)。ITエンジニアです。</p>
+      <p>新卒で商社や銀行の基幹システム開発に携わり、病気の治療とリハビリでキャリアを離れ、就労支援B型事業所の支援員をへて、ITの世界に戻ってきました。<b>障害当事者の目線、ITエンジニアの目線、障害支援職の目線</b>——3つの立場を実際に生きたからこその、障害×ITという価値観。</p>
+      <p>「Co-Wels」は、ウェルネスとコネクトをつなげた造語。<b>生きづらさを抱える人のために、何かと何かをつなげていく。</b>その思想の、いちばん深いところにあるのが、このTsumuguです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ミッション ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="mission">
+      <p class="eyebrow">Mission</p>
+      <p class="mission__lead">
+        「当たり前に<span class="strike">不可能</span>」を<br>
+        「当たり前に<span class="lime">可能</span>」に。
+      </p>
+      <p class="mission__sub">昨今のAI革命を目の当たりにして、元来のエンジニア気質が爆発した。これまで「できなかった」を「できる」へ、「つながらなかった」を「つながる」へ。AIでこれまでできなかったことを可能にしていく、これまでつながらなかったものをつなげていく——それが、いまやり続けたいこと。Tsumuguは、その第一番目の実装です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section cta">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center">Follow — 開発に付き合ってほしい</p>
+    <h2 class="h2">公開までの道のりを、<br>Xで<span style="color:var(--accent)">生で</span>届けます。</h2>
+    <p class="cta__note">公開日は未定。でも、進める日々は毎日ある。フォローしておくと、いちばん先に届く。</p>
+    <div class="btn-row">
+      <a class="btn btn--lime" href="https://x.com/mekkk_1234" target="_blank" rel="noopener">
+        X (@mekkk_1234) をフォロー
+        <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="https://kazuya-wings.github.io/mekkk_portfolio/" target="_blank" rel="noopener">
+        めっくのポートフォリオへ
+        <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 11.8 11.8 4.2M5.6 4.2h6.2v6.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© めっく (Co-Wels)</span>
+    <span>Tsumugu — spin words into self</span>
+  </div>
+</footer>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
